@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Alaska by Sea — Cruise Options from Houston</title>
+<meta name="description" content="Every realistic way to cruise Alaska from Houston, TX — routes, ships, excursions, and real-world 2026 prices.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Alaska by Sea — Cruise Options from Houston">
+<meta property="og:description" content="Every realistic way to get from Houston to the glaciers — routes, ships, excursions, and real-world prices.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --fjord:#0B2233;
+    --deepwater:#123449;
+    --ice:#EAF4F7;
+    --glacier:#9FCADD;
+    --aurora:#3ECFA3;
+    --salmon:#F4795B;
+    --gold:#E8B454;
+    --line:rgba(159,202,221,0.22);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:var(--fjord);
+    color:var(--ice);
+    font-family:'Archivo',system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow:hidden;
+    overscroll-behavior:none;
+  }
+
+  /* Deck ---------------------------------------------------------- */
+  .deck{position:relative;width:100%;height:100dvh;overflow:hidden}
+  .slide{
+    position:absolute;inset:0;
+    display:flex;flex-direction:column;justify-content:flex-start;
+    padding:clamp(22px,6vw,60px) clamp(20px,6vw,64px) 120px;
+    overflow-y:auto;-webkit-overflow-scrolling:touch;
+    opacity:0;visibility:hidden;
+    transform:translateX(40px);
+    transition:opacity .45s ease, transform .45s ease;
+    pointer-events:none;
+  }
+  .slide.active{opacity:1;visibility:visible;transform:translateX(0);pointer-events:auto}
+  .slide.prev{transform:translateX(-40px)}
+  .slide-inner{width:100%;max-width:720px;margin:auto 0;padding-top:8px}
+
+  @media (prefers-reduced-motion:reduce){
+    .slide{transition:opacity .3s ease;transform:none!important}
+  }
+
+  /* Typography ---------------------------------------------------- */
+  .eyebrow{
+    font-size:11px;text-transform:uppercase;letter-spacing:.22em;
+    color:var(--aurora);font-weight:700;margin-bottom:12px;
+  }
+  h1{
+    font-family:'Fraunces',serif;font-weight:900;line-height:1.02;
+    font-size:clamp(38px,11vw,74px);letter-spacing:-.01em;
+  }
+  h2{
+    font-family:'Fraunces',serif;font-weight:700;line-height:1.06;
+    font-size:clamp(28px,7.5vw,46px);letter-spacing:-.01em;
+  }
+  h3{
+    font-family:'Fraunces',serif;font-weight:600;
+    font-size:clamp(19px,5vw,24px);line-height:1.15;
+  }
+  p{font-size:clamp(15px,4vw,17px);line-height:1.5;color:var(--ice)}
+  .lead{font-size:clamp(16px,4.4vw,19px);color:var(--glacier);line-height:1.5}
+  .muted{color:var(--glacier)}
+  .sub{margin-top:16px;color:var(--glacier);font-size:clamp(15px,4vw,18px);line-height:1.55}
+
+  /* Cards --------------------------------------------------------- */
+  .card{
+    background:var(--deepwater);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:clamp(15px,4.5vw,20px);
+    margin-top:14px;
+  }
+  .card h3{margin-bottom:4px}
+  .card p{font-size:clamp(14px,3.8vw,16px);color:var(--glacier);margin-top:6px}
+  .stack{display:flex;flex-direction:column;gap:0}
+
+  /* Tags ---------------------------------------------------------- */
+  .tag{
+    display:inline-block;font-size:10.5px;font-weight:700;
+    text-transform:uppercase;letter-spacing:.1em;
+    padding:4px 9px;border-radius:999px;
+    background:rgba(62,207,163,0.15);color:var(--aurora);
+    border:1px solid rgba(62,207,163,0.35);
+    margin-bottom:8px;
+  }
+  .tag.warm{background:rgba(244,121,91,0.15);color:var(--salmon);border-color:rgba(244,121,91,0.4)}
+  .tag.gold{background:rgba(232,180,84,0.15);color:var(--gold);border-color:rgba(232,180,84,0.4)}
+
+  /* Price rows ---------------------------------------------------- */
+  .price-row{
+    display:flex;justify-content:space-between;align-items:baseline;gap:14px;
+    padding:11px 0;border-bottom:1px dashed var(--line);
+  }
+  .price-row:last-child{border-bottom:none}
+  .price-row .label{font-size:clamp(14px,3.7vw,15.5px);color:var(--ice);flex:1}
+  .price-row .price{
+    font-family:'Fraunces',serif;font-weight:700;color:var(--gold);
+    font-size:clamp(15px,4vw,18px);white-space:nowrap;
+  }
+
+  /* Facts --------------------------------------------------------- */
+  .fact{padding:11px 0;border-bottom:1px dashed var(--line)}
+  .fact:last-child{border-bottom:none}
+  .fact .flabel{color:var(--aurora);font-weight:700;font-size:clamp(14px,3.8vw,15.5px);display:block;margin-bottom:2px}
+  .fact .fval{color:var(--glacier);font-size:clamp(14px,3.8vw,15.5px);line-height:1.45}
+
+  .gateway{padding:13px 0;border-bottom:1px dashed var(--line)}
+  .gateway:last-child{border-bottom:none}
+  .gateway .gname{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(17px,4.6vw,20px)}
+  .gateway .gname b{color:var(--aurora)}
+  .gateway p{color:var(--glacier);font-size:clamp(14px,3.7vw,15.5px);margin-top:3px}
+
+  .footnote{margin-top:16px;font-size:12.5px;color:var(--glacier);opacity:.85;line-height:1.5}
+
+  .bullets{list-style:none;margin-top:14px}
+  .bullets li{
+    position:relative;padding-left:22px;margin-bottom:11px;
+    font-size:clamp(15px,4vw,17px);line-height:1.5;color:var(--ice);
+  }
+  .bullets li::before{
+    content:"";position:absolute;left:2px;top:9px;
+    width:8px;height:8px;border-radius:50%;background:var(--aurora);
+  }
+
+  /* Poster SVG ---------------------------------------------------- */
+  .poster{width:100%;max-width:460px;margin:8px 0 4px;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .poster svg{display:block;width:100%;height:auto}
+
+  /* Nav bar ------------------------------------------------------- */
+  .navbar{
+    position:fixed;left:0;right:0;bottom:0;z-index:40;
+    padding:0 clamp(16px,5vw,40px);
+    padding-bottom:calc(env(safe-area-inset-bottom) + 14px);
+    padding-top:34px;
+    background:linear-gradient(to top, var(--fjord) 42%, rgba(11,34,51,0.85) 72%, rgba(11,34,51,0));
+    pointer-events:none;
+  }
+  .route{
+    position:relative;display:flex;align-items:center;justify-content:space-between;
+    max-width:640px;margin:0 auto 14px;padding:0 6px;pointer-events:auto;
+  }
+  .route::before{
+    content:"";position:absolute;left:6px;right:6px;top:50%;height:0;
+    border-top:2px dashed var(--line);transform:translateY(-50%);z-index:0;
+  }
+  .dot{
+    position:relative;z-index:1;width:22px;height:22px;
+    display:flex;align-items:center;justify-content:center;
+    background:none;border:none;cursor:pointer;padding:0;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .dot::after{
+    content:"";width:9px;height:9px;border-radius:50%;
+    background:var(--fjord);border:2px solid var(--glacier);
+    transition:all .25s ease;
+  }
+  .dot.visited::after{background:var(--glacier);border-color:var(--glacier)}
+  .dot.current::after{
+    width:14px;height:14px;background:var(--aurora);border-color:var(--aurora);
+    box-shadow:0 0 0 4px rgba(62,207,163,0.25), 0 0 14px 2px rgba(62,207,163,0.7);
+  }
+  .dot:focus-visible{outline:2px solid var(--aurora);outline-offset:3px;border-radius:50%}
+
+  .controls{
+    display:flex;align-items:center;justify-content:center;gap:18px;
+    max-width:640px;margin:0 auto;pointer-events:auto;
+  }
+  .navbtn{
+    width:46px;height:46px;border-radius:50%;
+    background:var(--deepwater);border:1px solid var(--line);
+    color:var(--ice);font-size:20px;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    transition:background .2s ease, transform .1s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .navbtn:hover{background:#18455f}
+  .navbtn:active{transform:scale(.93)}
+  .navbtn:disabled{opacity:.35;cursor:default}
+  .navbtn:focus-visible{outline:2px solid var(--aurora);outline-offset:3px}
+  .counter{
+    font-family:'Fraunces',serif;font-weight:600;font-size:15px;
+    color:var(--glacier);min-width:58px;text-align:center;letter-spacing:.02em;
+  }
+
+  /* Swipe hint ---------------------------------------------------- */
+  .hint{
+    position:fixed;top:calc(env(safe-area-inset-top) + 14px);right:16px;z-index:30;
+    font-size:11px;text-transform:uppercase;letter-spacing:.14em;
+    color:var(--glacier);opacity:.75;pointer-events:none;
+    display:flex;align-items:center;gap:5px;
+    animation:hintpulse 2.4s ease-in-out infinite;
+  }
+  @keyframes hintpulse{0%,100%{opacity:.4}50%{opacity:.85}}
+  .hint.gone{opacity:0;transition:opacity .5s ease}
+
+  @media (min-width:760px){
+    .slide-inner{padding-top:0}
+  }
+</style>
+</head>
+<body>
+<div class="hint" id="hint">swipe <span aria-hidden="true">→</span></div>
+
+<div class="deck" id="deck">
+
+  <!-- Slide 1 — Title -->
+  <section class="slide" aria-label="Slide 1: Alaska by Sea">
+    <div class="slide-inner">
+      <div class="eyebrow">Trip Planning Deck</div>
+      <h1>Alaska<br>by Sea</h1>
+      <div class="poster" aria-hidden="true">
+        <svg viewBox="0 0 460 300" xmlns="http://www.w3.org/2000/svg" role="img">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#0E2C42"/>
+              <stop offset="1" stop-color="#123A54"/>
+            </linearGradient>
+          </defs>
+          <rect width="460" height="300" fill="url(#sky)"/>
+          <!-- aurora ribbons -->
+          <path d="M-10 62 C 90 30, 170 84, 260 52 S 430 40, 470 70" fill="none" stroke="#3ECFA3" stroke-width="5" stroke-linecap="round" opacity="0.55"/>
+          <path d="M-10 92 C 100 70, 190 118, 280 84 S 440 82, 470 104" fill="none" stroke="#3ECFA3" stroke-width="3" stroke-linecap="round" opacity="0.32"/>
+          <!-- back ridge -->
+          <path d="M0 190 L70 120 L120 165 L185 96 L250 168 L320 110 L390 172 L460 128 L460 210 L0 210 Z" fill="#0B2233"/>
+          <polygon points="185,96 168,124 202,124" fill="#EAF4F7"/>
+          <polygon points="320,110 305,136 336,136" fill="#EAF4F7"/>
+          <!-- front ridge -->
+          <path d="M0 214 L60 168 L130 210 L200 150 L270 208 L340 158 L420 206 L460 176 L460 220 L0 220 Z" fill="#081A28"/>
+          <polygon points="200,150 186,176 215,176" fill="#EAF4F7"/>
+          <polygon points="340,158 327,182 354,182" fill="#EAF4F7"/>
+          <!-- horizon / water -->
+          <rect x="0" y="212" width="460" height="88" fill="#061421"/>
+          <line x1="0" y1="214" x2="460" y2="214" stroke="#9FCADD" stroke-width="1" opacity="0.35"/>
+          <!-- cruise ship silhouette -->
+          <g transform="translate(150,236)">
+            <rect x="0" y="18" width="150" height="16" rx="3" fill="#EAF4F7"/>
+            <path d="M0 34 L150 34 L138 46 L12 46 Z" fill="#E8B454"/>
+            <rect x="18" y="4" width="96" height="15" rx="2" fill="#EAF4F7"/>
+            <rect x="26" y="-8" width="60" height="13" rx="2" fill="#EAF4F7"/>
+            <rect x="24" y="21" width="8" height="8" fill="#123449"/>
+            <rect x="40" y="21" width="8" height="8" fill="#123449"/>
+            <rect x="56" y="21" width="8" height="8" fill="#123449"/>
+            <rect x="72" y="21" width="8" height="8" fill="#123449"/>
+            <rect x="88" y="21" width="8" height="8" fill="#123449"/>
+            <rect x="104" y="21" width="8" height="8" fill="#123449"/>
+          </g>
+        </svg>
+      </div>
+      <p class="sub">Every realistic way to get from Houston to the glaciers — routes, ships, and real-world prices.</p>
+    </div>
+  </section>
+
+  <!-- Slide 2 — The one thing to know -->
+  <section class="slide" aria-label="Slide 2: The one thing to know">
+    <div class="slide-inner">
+      <div class="eyebrow">Start Here</div>
+      <h2>The one thing to know</h2>
+      <p class="sub">No ship sails from Texas to Alaska — Galveston has zero Alaska sailings. You fly from Houston to one of three gateway ports, then board.</p>
+      <div class="card">
+        <div class="gateway">
+          <div class="gname"><b>Seattle</b> · SEA</div>
+          <p>Nonstop from IAH or Hobby, ~4.5 hrs. Easiest and cheapest. No passport needed on most round trips.</p>
+        </div>
+        <div class="gateway">
+          <div class="gname"><b>Vancouver</b> · YVR</div>
+          <p>Nonstop from IAH, ~5 hrs. Passport required. Best scenery — ships hug the Inside Passage.</p>
+        </div>
+        <div class="gateway">
+          <div class="gname"><b>Anchorage</b> · ANC</div>
+          <p>Nonstop from IAH in summer, ~6.5 hrs. Used for one-way cruises and Denali land + sea tours.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 3 — Option 1 -->
+  <section class="slide" aria-label="Slide 3: Round trip from Seattle">
+    <div class="slide-inner">
+      <div class="eyebrow">Option 1 · Easiest</div>
+      <h2>Round trip from Seattle</h2>
+      <p class="sub">7 nights, Inside Passage loop: Juneau, Ketchikan, Skagway, a glacier day (Glacier Bay, Endicott Arm, or Hubbard), usually a Victoria BC stop.</p>
+      <div class="card">
+        <div class="fact">
+          <span class="flabel">Ships</span>
+          <span class="fval">Royal Caribbean, Norwegian, Princess, Holland America, Carnival, Celebrity — plus adults-only Virgin Voyages.</span>
+        </div>
+        <div class="fact">
+          <span class="flabel">Passport</span>
+          <span class="fval">Not required for US citizens on round trips (birth certificate + ID) — but recommended.</span>
+        </div>
+        <div class="fact">
+          <span class="flabel">Best for</span>
+          <span class="fval">First-timers. Shortest door-to-door (~9 days) and the cheapest airfare.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 4 — Option 2 -->
+  <section class="slide" aria-label="Slide 4: Round trip from Vancouver">
+    <div class="slide-inner">
+      <div class="eyebrow">Option 2 · Most scenic</div>
+      <h2>Round trip from Vancouver</h2>
+      <p class="sub">Same 7 nights, but stays in protected inside waters nearly the whole route — calmer seas and mountain views from day one.</p>
+      <div class="card">
+        <div class="fact">
+          <span class="flabel">Ships</span>
+          <span class="fval">Holland America and Princess dominate — and they hold the coveted Glacier Bay National Park permits.</span>
+        </div>
+        <div class="fact">
+          <span class="flabel">Passport</span>
+          <span class="fval">Required — you're sailing from Canada.</span>
+        </div>
+        <div class="fact">
+          <span class="flabel">Best for</span>
+          <span class="fval">Scenery hounds and anyone prone to seasickness.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 5 — Option 3 -->
+  <section class="slide" aria-label="Slide 5: One-way plus Denali cruisetour">
+    <div class="slide-inner">
+      <div class="eyebrow">Option 3 · The full Alaska</div>
+      <h2>One-way + Denali cruisetour</h2>
+      <p class="sub">7 nights at sea plus 3–6 nights on land. Sail one way between Vancouver and Whittier/Seward, then glass-domed railcars inland to wilderness lodges and Denali National Park; fly home from ANC.</p>
+      <div class="card">
+        <div class="fact">
+          <span class="flabel">Ships</span>
+          <span class="fval">Princess and Holland America own the lodges and the glass-domed railcars.</span>
+        </div>
+        <div class="fact">
+          <span class="flabel">Logistics</span>
+          <span class="fval">11–14 days total. Open-jaw flights: IAH → YVR out, ANC → IAH home.</span>
+        </div>
+        <div class="fact">
+          <span class="flabel">Best for</span>
+          <span class="fval">Once-and-done bucket-list trips.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 6 — Excursions big three -->
+  <section class="slide" aria-label="Slide 6: Excursions, the big three ports">
+    <div class="slide-inner">
+      <div class="eyebrow">Excursions</div>
+      <h2>The big three ports</h2>
+      <div class="card">
+        <h3>Juneau</h3>
+        <div class="price-row"><span class="label">Mendenhall Glacier shuttle + visit</span><span class="price">$50–75</span></div>
+        <div class="price-row"><span class="label">Whale watching (sightings guaranteed)</span><span class="price">$150–250</span></div>
+        <div class="price-row"><span class="label">Mount Roberts Tramway</span><span class="price">~$50</span></div>
+      </div>
+      <div class="card">
+        <h3>Skagway</h3>
+        <div class="price-row"><span class="label">White Pass &amp; Yukon Route Railway</span><span class="price">$130–200</span></div>
+        <div class="price-row"><span class="label">Musher's Camp sled dogs + puppies</span><span class="price">$150–190</span></div>
+        <div class="price-row"><span class="label">Grizzly Falls ziplining</span><span class="price">$150–200</span></div>
+      </div>
+      <div class="card">
+        <h3>Ketchikan</h3>
+        <div class="price-row"><span class="label">Creek Street historic walk</span><span class="price">Free</span></div>
+        <div class="price-row"><span class="label">Great Alaskan Lumberjack Show</span><span class="price">$35–40</span></div>
+        <div class="price-row"><span class="label">Misty Fjords flightseeing</span><span class="price">$300+</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 7 — Splurge excursions -->
+  <section class="slide" aria-label="Slide 7: Excursions worth the splurge">
+    <div class="slide-inner">
+      <div class="eyebrow">Excursions</div>
+      <h2>Worth the splurge</h2>
+      <div class="card">
+        <span class="tag warm">Showstopper</span>
+        <h3>Helicopter + glacier dog sledding</h3>
+        <p>Fly to a mushing camp on the Juneau Icefield and drive a team of sled dogs across the ice.</p>
+        <div class="price-row"><span class="label">Per person</span><span class="price">$500–750</span></div>
+      </div>
+      <div class="card">
+        <h3>Helicopter glacier walk</h3>
+        <p>Land on Mendenhall or Herbert Glacier and spend 45–60 minutes on the ice in crampons.</p>
+        <div class="price-row"><span class="label">Per person</span><span class="price">$275–350</span></div>
+      </div>
+      <div class="card">
+        <h3>Fly-in bear viewing</h3>
+        <p>Floatplane to a remote observatory to watch brown bears fish for salmon.</p>
+        <div class="price-row"><span class="label">Per person</span><span class="price">$500–700</span></div>
+      </div>
+      <div class="card">
+        <h3>Tracy Arm glacier explorer</h3>
+        <p>Step off the ship mid-fjord onto a small expedition boat that runs up to Sawyer Glacier.</p>
+        <div class="price-row"><span class="label">Per person</span><span class="price">~$300</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 8 — Budget strategy -->
+  <section class="slide" aria-label="Slide 8: Excursion budget strategy">
+    <div class="slide-inner">
+      <div class="eyebrow">Excursions</div>
+      <h2>Budget strategy</h2>
+      <div class="card">
+        <div class="fact">
+          <span class="flabel">Plan ~$200–600 pp total</span>
+          <span class="fval">Across 3–4 excursions on a 7-night sailing. One splurge plus a couple of value tours is the sweet spot.</span>
+        </div>
+        <div class="fact">
+          <span class="flabel">Book independent, save 20–40%</span>
+          <span class="fval">Independent operators run less than the same tour through the cruise line — biggest gap on boat and land tours.</span>
+        </div>
+        <div class="fact">
+          <span class="flabel">Exception: anything that flies</span>
+          <span class="fval">Book helicopter and flightseeing through the ship — weather scrubs are common, and the ship's guarantee protects you.</span>
+        </div>
+        <div class="fact">
+          <span class="flabel">Timing</span>
+          <span class="fval">Air-based tours sell out 60–90 days ahead; boat and land tours can wait until 2–4 weeks out.</span>
+        </div>
+        <div class="fact">
+          <span class="flabel">Free is fine</span>
+          <span class="fval">Every port is walkable — Creek Street, downtown Juneau, and Skagway's Gold Rush district cost nothing.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 9 — Budget snapshot -->
+  <section class="slide" aria-label="Slide 9: Budget snapshot">
+    <div class="slide-inner">
+      <div class="eyebrow">The Money</div>
+      <h2>Budget snapshot</h2>
+      <div class="card">
+        <span class="tag gold">7-night cruise fare · per person</span>
+        <div class="price-row"><span class="label">Interior, shoulder season (May/Sep)</span><span class="price">$600–800</span></div>
+        <div class="price-row"><span class="label">Interior, peak summer</span><span class="price">$800–1,100</span></div>
+        <div class="price-row"><span class="label">Balcony</span><span class="price">$1,400–2,500</span></div>
+        <div class="price-row"><span class="label">Denali cruisetour, balcony</span><span class="price">$2,500–4,000</span></div>
+        <div class="price-row"><span class="label">Luxury all-inclusive (Regent, Silversea)</span><span class="price">$9,000+</span></div>
+      </div>
+      <div class="card">
+        <span class="tag gold">Flights from Houston</span>
+        <div class="price-row"><span class="label">IAH ⇄ SEA round trip</span><span class="price">$250–450</span></div>
+        <div class="price-row"><span class="label">IAH ⇄ YVR round trip</span><span class="price">$350–550</span></div>
+        <div class="price-row"><span class="label">Open-jaw YVR / ANC</span><span class="price">$450–700</span></div>
+      </div>
+      <p class="footnote">Base fares before taxes and add-ons. The balcony premium pays off the moment you sail past Hubbard Glacier or into Glacier Bay.</p>
+    </div>
+  </section>
+
+  <!-- Slide 10 — Costs the ads skip -->
+  <section class="slide" aria-label="Slide 10: Costs the ads skip">
+    <div class="slide-inner">
+      <div class="eyebrow">The Money</div>
+      <h2>Costs the ads skip</h2>
+      <div class="card">
+        <div class="price-row"><span class="label">Port taxes &amp; fees</span><span class="price">$150–300 pp</span></div>
+        <div class="price-row"><span class="label">Gratuities (~$16–18/day)</span><span class="price">~$120 pp/wk</span></div>
+        <div class="price-row"><span class="label">Drink package</span><span class="price">$60–100/day</span></div>
+        <div class="price-row"><span class="label">Wi-Fi</span><span class="price">$15–30/day</span></div>
+        <div class="price-row"><span class="label">Specialty dining</span><span class="price">$25–75/meal</span></div>
+        <div class="price-row"><span class="label">Pre-cruise hotel night</span><span class="price">$150–250</span></div>
+      </div>
+      <div class="card">
+        <span class="tag">Bundles usually win</span>
+        <p>Norwegian Free at Sea, Princess Premier, and Holland America Have It All roll drinks, Wi-Fi, dining, and excursion credits together for less than buying separately — price it both ways.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Skip the drink package</span>
+        <p>If you average under 3 drinks a day, you'll come out ahead paying à la carte.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 11 — Real-world totals -->
+  <section class="slide" aria-label="Slide 11: Real-world totals">
+    <div class="slide-inner">
+      <div class="eyebrow">The Money</div>
+      <h2>Real-world totals</h2>
+      <div class="card">
+        <span class="tag">Budget solo / couple</span>
+        <h3>~$1,500 pp</h3>
+        <p>Interior in September ($650), flight to Seattle ($250), gratuities ($120), two cheap walking tours, one whale watch ($150), no drink package.</p>
+      </div>
+      <div class="card">
+        <span class="tag gold">Comfortable couple</span>
+        <h3>~$5,800 total</h3>
+        <p>Princess balcony in June ($1,650 × 2), flights ($800), gratuities ($240), two excursions each ($1,000), one drink package, two specialty dinners, pre-cruise hotel.</p>
+      </div>
+      <div class="card">
+        <span class="tag warm">Bucket-list couple</span>
+        <h3>~$9,000–11,000 total</h3>
+        <p>Denali cruisetour balconies, open-jaw flights, helicopter dog sledding, whale watch, railway, drinks and dining bundle.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 12 — When to go -->
+  <section class="slide" aria-label="Slide 12: When to go">
+    <div class="slide-inner">
+      <div class="eyebrow">Timing</div>
+      <h2>When to go</h2>
+      <p class="sub">The season runs May through September. Everything else is a trade between weather and price.</p>
+      <div class="card">
+        <div class="fact">
+          <span class="flabel">June–August · Peak</span>
+          <span class="fval">Warmest weather, longest days, most active wildlife — and the highest prices and biggest crowds.</span>
+        </div>
+        <div class="fact">
+          <span class="flabel">May &amp; September · Value</span>
+          <span class="fval">Fares drop and ports quiet down. May brings snow-capped peaks; September brings fall color and a shot at the northern lights.</span>
+        </div>
+        <div class="fact">
+          <span class="flabel">Book early</span>
+          <span class="fval">Alaska sells out earlier than the Caribbean — summer 2027 cabins and cruisetour dates are booking now.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 13 — Bottom line -->
+  <section class="slide" aria-label="Slide 13: Bottom line">
+    <div class="slide-inner">
+      <div class="eyebrow">The Verdict</div>
+      <h2>Bottom line</h2>
+      <div class="card">
+        <span class="tag">Simple &amp; affordable</span>
+        <h3>Seattle round trip</h3>
+        <p>Cheap nonstop flight, no passport, huge ship choice — roughly $1,000–1,800 pp all-in with an interior cabin.</p>
+      </div>
+      <div class="card">
+        <span class="tag gold">Scenery first</span>
+        <h3>Vancouver round trip</h3>
+        <p>Holland America or Princess with a Glacier Bay itinerary — calm water and mountains from day one.</p>
+      </div>
+      <div class="card">
+        <span class="tag warm">Once in a lifetime</span>
+        <h3>One-way + Denali cruisetour</h3>
+        <p>Plan roughly $4,500–5,500 pp all-in for the full land-and-sea Alaska.</p>
+      </div>
+      <p class="footnote">Prices are per-person planning estimates, not quotes.</p>
+    </div>
+  </section>
+
+</div>
+
+<nav class="navbar" aria-label="Slide navigation">
+  <div class="route" id="route" role="tablist" aria-label="Slide progress"></div>
+  <div class="controls">
+    <button class="navbtn" id="prev" aria-label="Previous slide">‹</button>
+    <div class="counter" id="counter" aria-live="polite">1 / 13</div>
+    <button class="navbtn" id="next" aria-label="Next slide">›</button>
+  </div>
+</nav>
+
+<script>
+(function(){
+  "use strict";
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var total = slides.length;
+  var current = 0;
+  var route = document.getElementById('route');
+  var counter = document.getElementById('counter');
+  var prevBtn = document.getElementById('prev');
+  var nextBtn = document.getElementById('next');
+  var hint = document.getElementById('hint');
+
+  // Build route dots
+  var dots = [];
+  for (var i = 0; i < total; i++){
+    var b = document.createElement('button');
+    b.className = 'dot';
+    b.setAttribute('role','tab');
+    b.setAttribute('aria-label','Go to slide ' + (i+1) + ' of ' + total);
+    (function(idx){ b.addEventListener('click', function(){ go(idx); }); })(i);
+    route.appendChild(b);
+    dots.push(b);
+  }
+
+  function render(){
+    for (var i = 0; i < total; i++){
+      var s = slides[i];
+      s.classList.remove('active','prev');
+      if (i === current){ s.classList.add('active'); }
+      else if (i < current){ s.classList.add('prev'); }
+      dots[i].classList.toggle('visited', i <= current);
+      dots[i].classList.toggle('current', i === current);
+      dots[i].setAttribute('aria-selected', i === current ? 'true' : 'false');
+    }
+    counter.textContent = (current + 1) + ' / ' + total;
+    prevBtn.disabled = (current === 0);
+    nextBtn.disabled = (current === total - 1);
+    slides[current].scrollTop = 0;
+  }
+
+  function go(n){
+    n = Math.max(0, Math.min(total - 1, n));
+    if (n === current) return;
+    current = n;
+    render();
+  }
+  function next(){ go(current + 1); }
+  function prev(){ go(current - 1); }
+
+  prevBtn.addEventListener('click', prev);
+  nextBtn.addEventListener('click', next);
+
+  // Keyboard
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'Spacebar'){ e.preventDefault(); next(); }
+    else if (e.key === 'ArrowLeft'){ e.preventDefault(); prev(); }
+  });
+
+  // Touch swipe
+  var startX = 0, startY = 0, tracking = false;
+  var deck = document.getElementById('deck');
+  deck.addEventListener('touchstart', function(e){
+    if (e.touches.length !== 1) return;
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+    tracking = true;
+  }, {passive:true});
+  deck.addEventListener('touchend', function(e){
+    if (!tracking) return;
+    tracking = false;
+    var dx = e.changedTouches[0].clientX - startX;
+    var dy = e.changedTouches[0].clientY - startY;
+    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4){
+      if (dx < 0) next(); else prev();
+      dismissHint();
+    }
+  }, {passive:true});
+
+  var hintGone = false;
+  function dismissHint(){
+    if (hintGone) return;
+    hintGone = true;
+    hint.classList.add('gone');
+  }
+  setTimeout(dismissHint, 6000);
+
+  render();
+})();
+</script>
+</body>
+</html>
