@@ -139,6 +139,30 @@
   .poster{width:100%;max-width:460px;margin:8px 0 4px;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
   .poster svg{display:block;width:100%;height:auto}
 
+  /* Photos --------------------------------------------------------- */
+  .photo{
+    position:relative;width:100%;aspect-ratio:16/9;
+    border-radius:14px;overflow:hidden;
+    border:1px solid var(--line);margin:0 0 18px;
+    background:radial-gradient(120% 120% at 30% 18%, #1c4c66 0%, #0e2a3d 58%, #081a28 100%);
+    box-shadow:0 10px 30px rgba(0,0,0,0.28);
+  }
+  .photo img{width:100%;height:100%;object-fit:cover;display:block}
+  /* gentle bottom vignette so any caption/edge reads cleanly */
+  .photo::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(to top, rgba(8,20,32,0.35), rgba(8,20,32,0) 42%);
+  }
+  .photo figcaption{
+    position:absolute;left:12px;bottom:10px;z-index:2;
+    font-size:11px;letter-spacing:.04em;color:rgba(234,244,247,0.92);
+    background:rgba(8,20,32,0.42);padding:3px 9px;border-radius:7px;
+    text-shadow:0 1px 3px rgba(0,0,0,0.55);
+  }
+  .photo.hero{aspect-ratio:3/2;max-width:520px;margin-top:6px}
+  .photo.hero .hero-svg{position:absolute;inset:0;width:100%;height:100%}
+  .photo.hero .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+
   /* Nav bar ------------------------------------------------------- */
   .navbar{
     position:fixed;left:0;right:0;bottom:0;z-index:40;
@@ -221,8 +245,9 @@
     <div class="slide-inner">
       <div class="eyebrow">Trip Planning Deck</div>
       <h1>Alaska<br>by Sea</h1>
-      <div class="poster" aria-hidden="true">
-        <svg viewBox="0 0 460 300" xmlns="http://www.w3.org/2000/svg" role="img">
+      <figure class="photo hero" aria-hidden="true">
+        <img class="hero-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/Hubbard_Glacier_Alaska.jpg?width=1200" alt="Hubbard Glacier, Alaska" referrerpolicy="no-referrer" decoding="async" onerror="this.remove()">
+        <svg class="hero-svg" viewBox="0 0 460 300" xmlns="http://www.w3.org/2000/svg" role="img">
           <defs>
             <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0" stop-color="#0E2C42"/>
@@ -258,7 +283,7 @@
             <rect x="104" y="21" width="8" height="8" fill="#123449"/>
           </g>
         </svg>
-      </div>
+      </figure>
       <p class="sub">Every realistic way to get from Houston to the glaciers — routes, ships, and real-world prices.</p>
     </div>
   </section>
@@ -291,6 +316,7 @@
     <div class="slide-inner">
       <div class="eyebrow">Option 1 · Easiest</div>
       <h2>Round trip from Seattle</h2>
+      <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Cruise_Ships_in_Juneau_Alaska.jpg?width=1200" alt="Cruise ships docked in Juneau, Alaska" loading="lazy" referrerpolicy="no-referrer" decoding="async" onerror="this.style.display='none'"><figcaption>Cruise ships in port · Alaska</figcaption></figure>
       <p class="sub">7 nights, Inside Passage loop: Juneau, Ketchikan, Skagway, a glacier day (Glacier Bay, Endicott Arm, or Hubbard), usually a Victoria BC stop.</p>
       <div class="card">
         <div class="fact">
@@ -314,6 +340,7 @@
     <div class="slide-inner">
       <div class="eyebrow">Option 2 · Most scenic</div>
       <h2>Round trip from Vancouver</h2>
+      <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Hubbard_Glacier_calving_Alaska._%2812027161386%29.jpg?width=1200" alt="Tidewater glacier calving in Alaska" loading="lazy" referrerpolicy="no-referrer" decoding="async" onerror="this.style.display='none'"><figcaption>A tidewater glacier calving</figcaption></figure>
       <p class="sub">Same 7 nights, but stays in protected inside waters nearly the whole route — calmer seas and mountain views from day one.</p>
       <div class="card">
         <div class="fact">
@@ -337,6 +364,7 @@
     <div class="slide-inner">
       <div class="eyebrow">Option 3 · The full Alaska</div>
       <h2>One-way + Denali cruisetour</h2>
+      <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Denali_seen_from_Anchorage.JPG?width=1200" alt="Denali, the highest peak in North America" loading="lazy" referrerpolicy="no-referrer" decoding="async" onerror="this.style.display='none'"><figcaption>Denali · North America's highest peak</figcaption></figure>
       <p class="sub">7 nights at sea plus 3–6 nights on land. Sail one way between Vancouver and Whittier/Seward, then glass-domed railcars inland to wilderness lodges and Denali National Park; fly home from ANC.</p>
       <div class="card">
         <div class="fact">
@@ -360,6 +388,7 @@
     <div class="slide-inner">
       <div class="eyebrow">The Analysis</div>
       <h2>Which cruise line?</h2>
+      <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Celebrity_Infinity_Alaska_2009.jpg?width=1200" alt="A cruise ship sailing in Alaska" loading="lazy" referrerpolicy="no-referrer" decoding="async" onerror="this.style.display='none'"><figcaption>A cruise ship underway in Alaska</figcaption></figure>
       <p class="sub">For Alaska specifically, two lines are built around it — the rest trade scenery access for price, ships, or vibe.</p>
       <div class="card">
         <span class="tag">Best all-around</span>
@@ -400,6 +429,7 @@
     <div class="slide-inner">
       <div class="eyebrow">Excursions</div>
       <h2>The big three ports</h2>
+      <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Mendenhall_Glacier%2C_Juneau%2C_Alaska_-_panoramio.jpg?width=1200" alt="Mendenhall Glacier near Juneau, Alaska" loading="lazy" referrerpolicy="no-referrer" decoding="async" onerror="this.style.display='none'"><figcaption>Mendenhall Glacier · Juneau</figcaption></figure>
       <div class="card">
         <h3>Juneau</h3>
         <div class="price-row"><span class="label">Mendenhall Glacier shuttle + visit</span><span class="price">$50–75</span></div>
@@ -426,6 +456,7 @@
     <div class="slide-inner">
       <div class="eyebrow">Excursions</div>
       <h2>Worth the splurge</h2>
+      <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Adult_Humpback_Whale_breaching.jpg?width=1200" alt="Humpback whale breaching in Alaska" loading="lazy" referrerpolicy="no-referrer" decoding="async" onerror="this.style.display='none'"><figcaption>Humpback breaching · Southeast Alaska</figcaption></figure>
       <div class="card">
         <span class="tag warm">Showstopper</span>
         <h3>Helicopter + glacier dog sledding</h3>
@@ -555,6 +586,7 @@
     <div class="slide-inner">
       <div class="eyebrow">Timing</div>
       <h2>When to go</h2>
+      <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/The_Aurora_Borealis_or_Northern_Lights_shines_above_Bear_Lake_at_Eielson_Air_Force_Base%2C_Alaska%2C_on_18_Jan_050118-F-MS415-003.jpg?width=1200" alt="Aurora borealis over Alaska at night" loading="lazy" referrerpolicy="no-referrer" decoding="async" onerror="this.style.display='none'"><figcaption>Northern lights over Alaska</figcaption></figure>
       <p class="sub">The season runs May through September. Everything else is a trade between weather and price.</p>
       <div class="card">
         <div class="fact">
